@@ -42,7 +42,7 @@ Pull the standalone components out of `Products.Codrops` as their own develop eg
 - [ ] Stay in Codrops: Multibox Site and boxes, Card Grid / Cards, Page Layout. Generic Content maybe later; it's the largest piece
 - [x] At the end: migrate `Data.fs` to the new class paths and delete the alias modules. Done on 2026-11-24 with `bin/zodbupdate -f var/filestorage/Data.fs`, run with Zope stopped (buildout's `zopescripts` part). The rename rules come with each product (`renames.py`, registered as a `zodbupdate` entry point), so another `Data.fs` (e.g. a backup) migrates the same way. The backup is `var/filestorage/Data.fs.before-zodbupdate-2026-11-24`. Afterwards no current record named an old path, and all 233 objects loaded, none broken
 - [ ] Optional: pack the `Data.fs`. Older revisions in the undo history still name the old class paths (they show up broken in Undo/History); packing removes them, along with the undo history
-- [ ] Afterwards: rename the `codrops-color` CSS classes in `Products.Base`'s `zmi_form.pt`
+- [x] Afterwards: rename the `codrops-` CSS classes in `Products.Base` to its own prefix: `base-color` (colour widget, `forms.py`, `zmi_form.pt`) and `base-help` (Help tab, `help.pt`)
 
 ### Online help (for developers in the ZMI)
 - [x] Field help: a `description` on every schema field that isn't self-explanatory (shown under the field in the edit forms)
