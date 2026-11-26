@@ -50,7 +50,7 @@ Pull the standalone components out of `Products.Codrops` as their own develop eg
 - [x] Hand-written help for the Carousel and the Carousel Slide
 - [x] Hand-written `help/<Class>.md` for every type: the Codrops types (Multibox Site and its five boxes, Card Grid, Card, Teaser, Page Layout, Content Types, Content Type, Content), plus Menu Item, Nav Buttons, Sidebar Item and Sidebar Transitions. `test_help.py` fails for a registered type without one
 - [x] Generic Content (`Content`) is covered by the Help tab test too (the test adds a Content Type for it)
-- [ ] Theming types: no Help tab yet (own model, not the `Products.Base` forms)
+- [x] Help tab on the Theming types too, with a hand-written `help/<Class>.md` each (they keep their data in their own attributes, so the generated field reference is empty, except for the CSS Property Group, whose schema is `IGroupMetadata`). `Products.Theming` now depends on `Products.Base`; its `tests/test_help.py` fails for a type without help
 - [ ] Later: an external docs site (Sphinx or VitePress) from `docs/concepts/` and the `help/*.md` files
 
 ### Header Navigation
