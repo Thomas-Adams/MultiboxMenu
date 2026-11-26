@@ -48,7 +48,7 @@ Pull the standalone components out of `Products.Codrops` as their own develop eg
 - [x] Field help: a `description` on every schema field that isn't self-explanatory (shown under the field in the edit forms)
 - [x] Help tab (`@@help`, `Products.Base.browser.help`) on every Codrops and Carousel type: class docstring, hand-written `help/<Class>.md` of the product, a field reference generated from the schemas, the views registered for the object
 - [x] Hand-written help for the Carousel and the Carousel Slide
-- [ ] Hand-written `help/<Class>.md` for the Codrops types (Multibox Site, Card Grid, Generic Content, ...). Header Navigation, Sidebar and Section Stage got theirs when they were split out
+- [x] Hand-written `help/<Class>.md` for every type: the Codrops types (Multibox Site and its five boxes, Card Grid, Card, Teaser, Page Layout, Content Types, Content Type, Content), plus Menu Item, Nav Buttons, Sidebar Item and Sidebar Transitions. `test_help.py` fails for a registered type without one
 - [ ] Generic Content (`Content`) isn't covered by the Help tab test (its constructor needs a type)
 - [ ] Theming types: no Help tab yet (own model, not the `Products.Base` forms)
 - [ ] Later: an external docs site (Sphinx or VitePress) from `docs/concepts/` and the `help/*.md` files
