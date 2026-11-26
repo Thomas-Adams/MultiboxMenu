@@ -89,6 +89,17 @@ Pull the standalone components out of `Products.Codrops` as their own develop eg
 ### Multibox Site
 - [ ] The *Add Multibox Site* form is still published as `addSite` (`site.py`), unlike the other `manage_add*Form`s
 
+### Theming (`Products.Theming`, found while writing its help)
+- [ ] `render_css` of Color Palette, Status Colors, Surface Colors, Size Scale, Shadows and Gradients returns bare declarations, while Shapes, Perforated Sheet and Typography Scale wrap theirs in `:root { }`. So `render_full_theme` (`Extensions/render_theme.py`) joins both into invalid CSS, and the types' own Preview tabs, which put the output straight into a `<style>`, probably show their demo boxes without it. Wrap them all the same way (Gradients' trailing `@supports … :where(html) {…}` block has to stay outside the `:root` block). Color Palette's Documentation tab says its output is a `:root { … }` block
+- [ ] `manage_addGroup` (Sizes, Surface Colors, Shapes, Shadows, Gradients) and `manage_addPreset` (Perforated Sheet) replace an existing group/preset of the same id with an empty one or the defaults, without a warning; Status Colors' `manage_addCategory` lists an existing category twice and clears its overrides. Refuse existing ids. There's also no way to delete or reorder groups, presets or categories
+- [ ] Typography Scale: `render_css` writes the font roles' `@import url(...)` lines after the `:root` block, where browsers ignore them; they must come first
+- [ ] Perforated Sheet: each preset has its own form, so *Save all presets* saves only that one; it's missing from `STYLE_META_TYPES`, so `render_full_theme` skips it; `presets_form.zpt` loads Coloris from jsDelivr as `@latest` (pin or self-host it)
+- [ ] Gradients: `manage_setGroupDemoFilter` isn't called by any form, and a group's `demo_bg` can't be changed after it's added
+- [ ] CSS Property Group: rows from a starter keep their own selector, so changing *CSS output selector* later only moves rows without one; `extra_css` can't be edited in the ZMI; the starter list in `add.pt` is written by hand instead of coming from `STARTERS`; `examples/preview_borders.pt` is a stray, different copy of `browser/templates/preview_borders.pt`; `preview_template_path` has a security declaration but is an attribute (warning at startup)
+- [ ] Color Palette: `resetOverrides` is defined twice; `setOverride` compares with the generated colour without its alpha, so re-entering the generated value with alpha is stored as an override; a role keeps pointing at a family that a new set of seeds removed (it then renders nothing); its Documentation tab names `render_all_palettes` an External Method, but it's only a function in `content.py`
+- [ ] Size Scale: the new-entry rows of `sizes_form.zpt` are one column off from the header
+- [ ] Values aren't validated in the simple group types (Sizes, Surface Colors, Shapes, Shadows, Gradients)
+
 ### Deployment
 - [ ] Change `user = admin:admin` in `buildout.cfg` before deploying
 
