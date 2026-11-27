@@ -98,7 +98,7 @@ Pull the standalone components out of `Products.Codrops` as their own develop eg
 - [ ] Gradients: `manage_setGroupDemoFilter` isn't called by any form, and a group's `demo_bg` can't be changed after it's added
 - [ ] CSS Property Group: rows from a starter keep their own selector, so changing *CSS output selector* later only moves rows without one; `extra_css` can't be edited in the ZMI; the starter list in `add.pt` is written by hand instead of coming from `STARTERS`; `examples/preview_borders.pt` is a stray, different copy of `browser/templates/preview_borders.pt`; `preview_template_path` has a security declaration but is an attribute (warning at startup)
 - [x] Color Palette: `resetOverrides` was defined twice; `setOverride` now also treats the generated colour with its alpha as no override; new seeds clear the roles of families they drop (and `getRole` ignores such a role stored before); the Documentation tab no longer calls `render_all_palettes` an External Method (it points to `render_full_theme`). `tests/test_palette.py`
-- [ ] Size Scale: the new-entry rows of `sizes_form.zpt` are one column off from the header
+- [x] Size Scale: the new-entry rows of `sizes_form.zpt` were one column off from the header (the key input sat under *Variable*). Shapes, Shadows, Gradients and Surface Colors had the same rows; all five line up now, and the *Variable* cell shows the prefix. `tests/test_forms.py`
 - [ ] Values aren't validated in the simple group types (Sizes, Surface Colors, Shapes, Shadows, Gradients)
 
 ### Deployment
