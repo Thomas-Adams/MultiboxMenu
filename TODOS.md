@@ -44,6 +44,9 @@ Pull the standalone components out of `Products.Codrops` as their own develop eg
 - [ ] Optional: pack the `Data.fs`. Older revisions in the undo history still name the old class paths (they show up broken in Undo/History); packing removes them, along with the undo history
 - [x] Afterwards: rename the `codrops-` CSS classes in `Products.Base` to its own prefix: `base-color` (colour widget, `forms.py`, `zmi_form.pt`) and `base-help` (Help tab, `help.pt`)
 
+### All products
+- [x] Add forms showed an error page for an empty, invalid or taken id (and for Content of an unknown type, or a second Content Types). Every add form of Codrops, Carousel, HeaderNav, Sidebar, Stage and Theming now comes back with *Not added: …* and what was typed; nothing is stored (`Products.Base.adding.add_errors`). Their edit views already showed their own errors. `tests/test_add_errors.py` in Codrops and Theming (`Products.Base.testing.AddFormChecks`)
+
 ### Online help (for developers in the ZMI)
 - [x] Field help: a `description` on every schema field that isn't self-explanatory (shown under the field in the edit forms)
 - [x] Help tab (`@@help`, `Products.Base.browser.help`) on every Codrops and Carousel type: class docstring, hand-written `help/<Class>.md` of the product, a field reference generated from the schemas, the views registered for the object
