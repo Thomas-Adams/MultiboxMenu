@@ -67,7 +67,7 @@ Pull the standalone components out of `Products.Codrops` as their own develop eg
 
 ### Carousel
 - [ ] Fallback when the font stylesheet doesn't load
-- [ ] Option to hide the arrows and the indicators
+- [x] Option to hide the arrows and the indicators: *Arrows* and *Indicators* on the Edit tab (`show_arrows`, `show_indicators`, on by default, also for carousels stored before and embedded ones). Swiping, the arrow keys and autoplay's pause button stay. `tests/test_carousel.py`
 - [ ] Caption below the image (not only over it)
 
 ### Card Grid
