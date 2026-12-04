@@ -25,6 +25,7 @@ No longer actively developed: Popmotion (became Motion), Velocity.js. mo.js has 
 
 - [x] Replace Codrops' Typekit kit (`zjs0dpp`) with your own fonts. The Zope page loads UnifrakturMaguntia (title), Cinzel (headlines) and Lato (body) from `/assets/google-fonts` via the `fonts` config (`TEMPLATE.md`). The static `template.html`/`index*.html` load the same fonts self-hosted from `fonts/` (from the `@fontsource` npm packages, OFL).
 - [x] Pin Leaflet: `multibox.js` loads unpkg with SRI hashes; the Zope product self-hosts it (`static/leaflet`)
+- [x] Map consent (DSGVO/TDDDG): `multibox.js` fetches nothing from other servers (tiles, Leaflet CDN) before consent. A banner on the first visit (*No maps* / *Allow maps*, privacy policy link); the answer stays in the cookie `multibox_consent` for `privacy.consentYears` years (default 1; Zope: Settings tab *Map consent: years*, *Privacy policy*). After *No maps* each box offers *Load map*. A link to `#privacy-settings` asks again. English or German texts by `lang`. Same-origin tiles: no banner (`TEMPLATE.md` §4e)
 - [ ] Choose an OSM tile provider for production (the `tile.openstreetmap.org` usage policy limits heavy use). Postponed until the site is really hosted (for now it's a playground). Candidates: Stadia Maps, MapTiler, self-hosted Protomaps.
 - [ ] Optional: render the page at build time (e.g. a small Node/Vite script) so the content is in the HTML for SEO / no-JS
 - [x] Optional: background tilt (`TiltFx`) as a config option: `background.tilt` (`TEMPLATE.md` §2). Done with CSS transitions in `template.css` + `multibox.js`, no animation library.
@@ -105,6 +106,12 @@ Pull the standalone components out of `Products.Codrops` as their own develop eg
 - [x] Values weren't validated in the simple group types (Sizes, Surface Colors, Shapes, Shadows, Gradients). Now every field is checked before anything is saved (`groups.save_group`): keys, group ids and prefixes are CSS identifiers; a value is one CSS value (no `;`, `!important` or `{ }`, brackets closed, no `</style>`), not empty; a new row's key must not exist. Syntax only: whether it's a colour or a length isn't checked. `tests/test_values.py`
 - [x] Wrong input in a Theming form gave a 500 error page (e.g. Color Palette seeds that aren't `--name: #hex;` lines). Now the form comes back with *Not saved: …*, nothing is stored, and what was typed stays in the fields (`forms.form_errors` on the `manage_*` methods of all 14 forms); hex seeds and overrides are checked too. Scripts still get the `ValueError`. `tests/test_form_errors.py`
 - [x] The *Home* link of every Theming tab went to `<object>/manage_main`, the folder's listing borrowed through acquisition under the object's URL, so *Select type to add* and the item links didn't work from there. It goes to the folder now. `tests/test_home_link.py`
+
+### Privacy (DSGVO / TDDDG)
+- [ ] Consent component once there is more than the map (analytics, YouTube or other embeds): CookieConsent v3 (orestbida, MIT, self-hosted) as a small product, with categories *necessary* and *external media*; the map banner of `multibox.js` becomes its *external media* category
+- [ ] Banner texts configurable (now English or German built into `multibox.js`)
+- [ ] Privacy policy (Datenschutzerklärung) naming the OSM Foundation (or the chosen tile provider) as a recipient, and an Impressum
+- [ ] Self-hosted tiles (e.g. Protomaps) would make the map's consent unnecessary; decide together with the tile provider above
 
 ### Deployment
 - [ ] Change `user = admin:admin` in `buildout.cfg` before deploying

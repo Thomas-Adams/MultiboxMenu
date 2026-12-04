@@ -31,13 +31,19 @@ window.SITE_CONFIG = {
         info: '12 — 24 May 2019 · Bannockburn · Stirling · UK',
         footer: [
             { label: 'Imprint', href: '#imprint' },
-            { label: 'Privacy', href: '#privacy' }
+            { label: 'Privacy', href: '#privacy' },
+            // #privacy-settings: forgets the map consent and asks again (multibox.js)
+            { label: 'Privacy settings', href: '#privacy-settings' }
         ]
     },
 
     // 2. Background image behind the hero. tilt: true (4 layers) or a number of layers follow the mouse.
     background: { image: 'img/1.jpg', position: '50% 0%', tilt: true },
     hero: { title: 'Carmeca', tagline: "Europe's most immersive LARP experience" },
+
+    // Map consent (multibox.js): the banner's answer is kept in a cookie for consentYears
+    // years (default 1); url is linked from the banner as the privacy policy.
+    privacy: { consentYears: 1, url: '#privacy' },
 
     // 3. Grid of the menu overlay (desktop ≥ 53em). Every area must be a rectangle.
     grid: {

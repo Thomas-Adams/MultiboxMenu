@@ -561,6 +561,50 @@ a:focus-visible {
 	color: var(--color-muted);
 }
 
+.box__map-consent {
+	max-width: 22rem;
+	padding: 1rem;
+	font-size: 0.85rem;
+	line-height: 1.4;
+	text-align: center;
+	color: var(--color-tagline);
+}
+
+.box__map-consent p {
+	margin: 0 0 0.75rem;
+}
+
+.box__map-consent strong {
+	font-weight: normal;
+	color: var(--color-text);
+	overflow-wrap: anywhere;
+}
+
+.box__map-load {
+	display: block;
+	margin: 0 auto 0.75rem;
+	padding: 0.5rem 1.25rem;
+	font: inherit;
+	letter-spacing: 0.1rem;
+	text-transform: uppercase;
+	color: var(--color-text);
+	background: none;
+	border: 1px solid var(--color-accent);
+	cursor: pointer;
+}
+
+.box__map-load:hover,
+.box__map-load:focus-visible {
+	background: var(--color-accent);
+}
+
+.box__map-consent label {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	cursor: pointer;
+}
+
 .box--dark .leaflet-tile-pane {
 	filter: grayscale(1) invert(1) brightness(0.9) contrast(0.9);
 }
@@ -568,6 +612,67 @@ a:focus-visible {
 .box--osm .leaflet-container {
 	font-family: var(--font-body);
 	background: var(--color-box);
+}
+
+/* ------------------------------------------------------------------ Consent banner (multibox.js) */
+.consent {
+	position: fixed;
+	z-index: 99999; /* above the menu, below the loader */
+	right: 1rem;
+	bottom: 1rem;
+	left: 1rem;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem 1.5rem;
+	max-width: 48rem;
+	margin: 0 auto;
+	padding: 1rem 1.25rem;
+	font-family: var(--font-body);
+	font-size: 0.9rem;
+	line-height: 1.4;
+	color: var(--color-tagline);
+	background: var(--color-box);
+	border: 1px solid var(--color-alt);
+	box-shadow: 0 0.5rem 2rem rgb(0 0 0 / 0.5);
+}
+
+.consent__text {
+	flex: 1 1 20rem;
+	margin: 0;
+}
+
+.consent__text strong {
+	font-weight: normal;
+	color: var(--color-text);
+	overflow-wrap: anywhere;
+}
+
+.consent__text a {
+	color: var(--color-text);
+}
+
+.consent__actions {
+	display: flex;
+	gap: 0.75rem;
+}
+
+/* Both answers look the same: rejecting must be as easy as accepting. */
+.consent__button {
+	padding: 0.5rem 1.25rem;
+	font: inherit;
+	letter-spacing: 0.1rem;
+	text-transform: uppercase;
+	color: var(--color-text);
+	background: none;
+	border: 1px solid var(--color-accent);
+	cursor: pointer;
+}
+
+.consent__button:hover,
+.consent__button:focus-visible {
+	background: var(--color-accent);
 }
 
 /* ------------------------------------------------------------------ Menu buttons */

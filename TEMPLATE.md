@@ -179,6 +179,8 @@ The `main` font size follows the box size (container query units `cqi`/`cqh`), s
 
 ### 4e. `osm`: OpenStreetMap
 
+Site-wide (see *Consent* below): `privacy: { consentYears: 1, url: '/privacy' }`.
+
 ```js
 { area: 'osm', type: 'osm', direction: 'lr',
   center: [56.0935, -3.9206],     // [lat, lng]
@@ -192,6 +194,7 @@ The `main` font size follows the box size (container query units `cqi`/`cqh`), s
 
 - Leaflet 1.9.4 (BSD-2) is loaded by `multibox.js` from unpkg (pinned with SRI `integrity` hashes) **only if** an `osm` box exists. `data-leaflet` on the script tag points to a self-hosted copy instead (the Zope product does that). The map options travel as JSON in the box's `data-map` attribute. If loading fails, the box shows "The map could not be loaded."
 - Default tiles come from `tile.openstreetmap.org`. They are fine for a demo or low traffic, but the [OSM tile usage policy](https://operations.osmfoundation.org/policies/tiles/) asks heavier users to use their own or a commercial tile provider. Keep the attribution visible.
+- **Consent (DSGVO/TDDDG):** tile servers and the Leaflet CDN get the visitor's IP address, so nothing is fetched from another server before consent. On the first visit a banner names the servers and offers *No maps* and *Allow maps* (equally prominent), plus a link to the privacy policy. The answer is kept in the cookie `multibox_consent` (`yes:<host> <host>` or `no`) for `privacy.consentYears` years (default 1), so returning visitors aren't asked again. After *No maps* each map box offers *Load map* (this once) and *Always load maps on this site*. A new tile server not in the cookie's list brings the banner back (unless the answer was *no*). A link to `#privacy-settings` (e.g. in `frame.footer`) or any element with `data-map-consent-reset` deletes the cookie and reloads the page. Servers on the page's own origin (self-hosted Leaflet or tiles) need no consent, so with both self-hosted there is no banner. The texts are English, or German when `lang` is `de`.
 - The map is created while the menu is closed. The boxes keep their size while hidden, and `invalidateSize()` runs on every open in case the window was resized.
 
 ---
