@@ -91,7 +91,7 @@ Pull the standalone components out of `Products.Codrops` as their own develop eg
 - [ ] Test the editors (LiteVue) in the browser automatically; so far checked by hand with Puppeteer on saved pages
 
 ### Multibox Site
-- [ ] The *Add Multibox Site* form is still published as `addSite` (`site.py`), unlike the other `manage_add*Form`s
+- [x] The *Add Multibox Site* form was published as `addSite` (`registerClass` took the DTML file's name). It is `manage_addProduct/Codrops/manage_addMultiboxSiteForm` now, like the other `manage_add*Form`s; the file is `www/addMultiboxSite.dtml`. `tests/test_site.py`
 
 ### Theming (`Products.Theming`, found while writing its help)
 - [x] `render_css` of every type returns complete CSS: the six that returned bare declarations (Color Palette, Status Colors, Surface Colors, Size Scale, Shadows, Gradients) now wrap them in `:root { }` like the others (`Products.Theming.css.root_rule`), so `render_full_theme` and the types' Preview tabs get valid CSS. Gradients' `@supports` block stays outside and sets `--gradient-space` on `:root` instead of `:where(html)`, which lost to the empty `:root` value. `tests/test_css.py` parses each output and the full theme with tinycss2
