@@ -73,7 +73,7 @@ Pull the standalone components out of `Products.Codrops` as their own develop eg
 ### Card Grid
 - [ ] Masonry layout (Bootstrap's needs a JavaScript library; CSS `grid-template-rows: masonry` is not in all browsers yet)
 - [ ] Tabs in the card header that switch the card's content (now plain links, active only for the current page)
-- [ ] Check in the Edit tab that the small breakpoint is below the medium one
+- [x] Check in the Edit tab that the small breakpoint is below the medium one: with a medium layout, *Small: below* must be less than *Medium: below* (defaults count; px against rem/em at 16px per rem), or the form comes back with a message and saves nothing (`cards.check_breakpoints`, `tests/test_cards.py`)
 - [ ] Card Grids inside a Card Grid
 - [ ] Spans with automatic columns: when fewer columns fit than an item spans, the grid can get wider than its place (between the medium and the small width)
 - [ ] Concept doc `docs/concepts/card-grid.md`
